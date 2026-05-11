@@ -1,0 +1,299 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #17202a;
+  --muted: #5e6a76;
+  --line: #dce2e8;
+  --accent: #126c78;
+  --accent-strong: #0c5660;
+  --warn: #a34818;
+  --shadow: 0 18px 46px rgba(20, 32, 44, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 68px);
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.subtitle {
+  max-width: 620px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.status {
+  min-width: 112px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 14px;
+  color: var(--muted);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.status.ok {
+  color: var(--accent-strong);
+}
+
+.status.bad {
+  color: var(--warn);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.config {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fbfcfd;
+  color: var(--text);
+  outline: none;
+}
+
+input {
+  height: 44px;
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.5;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(18, 108, 120, 0.14);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+}
+
+.actions,
+.panelHead,
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+button {
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0 15px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button[type="button"] {
+  background: #fff;
+  color: var(--accent-strong);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.models {
+  min-height: 250px;
+  padding: 18px;
+}
+
+.panelHead {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panelHead span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modelList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 190px;
+  overflow: auto;
+}
+
+.modelChip {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f7fafb;
+  padding: 8px 10px;
+  color: var(--text);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.chat {
+  padding: 18px;
+}
+
+.messages {
+  display: grid;
+  gap: 10px;
+  min-height: 270px;
+  max-height: 46vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+  padding: 12px;
+}
+
+.message {
+  max-width: 86%;
+  border-radius: 8px;
+  padding: 10px 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  justify-self: end;
+  background: #e6f2f4;
+}
+
+.message.assistant {
+  justify-self: start;
+  background: #eef0f2;
+}
+
+.message.error {
+  justify-self: start;
+  background: #fff1e8;
+  color: var(--warn);
+}
+
+.composer {
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.composer textarea {
+  flex: 1;
+}
+
+.composer button {
+  width: 92px;
+  height: 88px;
+}
+
+@media (max-width: 780px) {
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grid,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .composer {
+    flex-direction: column;
+  }
+
+  .composer button {
+    width: 100%;
+    height: 44px;
+  }
+}
